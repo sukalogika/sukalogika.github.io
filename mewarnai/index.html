@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Mewarnai Yesus Meredakan Badai | sukalogika</title>
+  <meta name="description" content="Mainkan game mewarnai Alkitab online interaktif. Warnai kisah Yesus meredakan badai dengan ember cat pastel, mode layar penuh, cetak A4, dan unduh hasil karyamu. Cocok untuk Sekolah Minggu dan anak-anak." />
+  <meta property="og:title" content="Game Mewarnai Alkitab: Yesus Meredakan Badai — sukalogika" />
+  <meta property="og:description" content="Game mewarnai digital kisah Alkitab ramah anak dengan ember warna instan, mode layar penuh, cetak lembar fisik, dan cerita inspiratif." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Fredoka"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF6EF;
+      color: #18181B;
+    }
+    body {
+      background-color: #FAF6EF;
+      color: #18181B;
+    }
+    .ink-card {
+      background-color: #FFFFFF;
+      border: 2px solid #18181B;
+      box-shadow: 4px 4px 0 #18181B;
+    }
+    .ink-card-sm {
+      background-color: #FFFFFF;
+      border: 2px solid #18181B;
+      box-shadow: 2px 2px 0 #18181B;
+    }
+    .ink-button {
+      border: 2px solid #18181B;
+      box-shadow: 3px 3px 0 #18181B;
+      transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+    }
+    .ink-button:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #18181B;
+    }
+    .ink-button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #18181B;
+    }
+    .ink-button-sm {
+      border: 1.5px solid #18181B;
+      box-shadow: 2px 2px 0 #18181B;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .ink-button-sm:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #18181B;
+    }
+    .ink-button-sm:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #18181B;
+    }
+
+    /* FULLSCREEN PLAYER MODE */
+    #game-player-wrapper:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #FAF6EF;
+      overflow: hidden;
+    }
+    #game-player-wrapper:fullscreen .canvas-container {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      margin: 8px 0;
+    }
+    #game-player-wrapper:fullscreen canvas {
+      max-height: calc(100vh - 160px);
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    #game-player-wrapper:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #FAF6EF;
+      overflow: hidden;
+    }
+    #game-player-wrapper:-webkit-full-screen .canvas-container {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      margin: 8px 0;
+    }
+    #game-player-wrapper:-webkit-full-screen canvas {
+      max-height: calc(100vh - 160px);
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FAF6EF] text-zinc-900 pb-20 antialiased">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-[#FAF6EF]/95 backdrop-blur-sm border-b-2 border-zinc-900">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="ink-button-sm inline-flex items-center gap-1.5 bg-white text-zinc-900 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl hover:bg-zinc-50" title="Kembali ke Halaman Utama">
+          &larr; <span class="hidden sm:inline">Beranda</span>
+        </a>
+        <div class="flex items-center gap-1">
+          <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-zinc-900">sukalogika</span>
+          <span class="text-xs font-bold uppercase tracking-wider bg-amber-300 border border-zinc-900 px-1.5 py-0.5 rounded-md ml-1">Mewarnai</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://trakteer.id/sukalogika"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ink-button inline-flex items-center gap-1 bg-white text-zinc-900 text-xs sm:text-sm font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl whitespace-nowrap"
+        >
+          <span>PDF Siap Cetak</span> &#8599;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER (YOUTUBE-LIKE LAYOUT) -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 space-y-6">
+
+    <!-- ========================================== -->
+    <!-- 1. COLORING GAME PLAYER (THE "VIDEO PLAYER") -->
+    <!-- ========================================== -->
+    <section aria-label="Game Player Mewarnai">
+      <div id="game-player-wrapper" class="ink-card rounded-2xl p-3 sm:p-5 flex flex-col justify-between bg-white transition-all duration-200">
+        
+        <!-- Player Top Bar: Status & Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b-2 border-zinc-900/10">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 px-2 py-0.5 rounded-md">
+              <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
+              Game Player
+            </span>
+            <span id="active-image-title" class="text-xs sm:text-sm font-bold text-zinc-800 truncate max-w-[200px] sm:max-w-xs md:max-w-md">
+              Yesus Meredakan Badai
+            </span>
+          </div>
+
+          <!-- Controls: Undo, Reset, Print, Save, Sound, Fullscreen -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              id="btn-undo"
+              title="Batalkan pulasan terakhir (Pintasan: Ctrl+Z)"
+              class="ink-button-sm inline-flex items-center justify-center bg-white text-zinc-800 text-xs font-bold px-2 sm:px-2.5 py-1.5 rounded-lg cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              &#8634; <span class="hidden sm:inline ml-1">Undo</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-reset"
+              title="Bersihkan kanvas menjadi putih kembali (Pintasan: R)"
+              class="ink-button-sm inline-flex items-center justify-center bg-white text-zinc-800 text-xs font-bold px-2 sm:px-2.5 py-1.5 rounded-lg cursor-pointer"
+            >
+              &#128465; <span class="hidden sm:inline ml-1">Reset</span>
+            </button>
+
+            <!-- Tombol Cetak / Print A4 -->
+            <button
+              type="button"
+              id="btn-print"
+              title="Cetak lembar gambar ke kertas printer / PDF (Pintasan: P)"
+              class="ink-button-sm inline-flex items-center justify-center bg-amber-100 hover:bg-amber-200 text-zinc-900 text-xs font-bold px-2 sm:px-2.5 py-1.5 rounded-lg cursor-pointer"
+            >
+              &#128424; <span class="hidden sm:inline ml-1">Cetak</span>
+            </button>
+
+            <!-- Tombol Simpan dengan Watermark -->
+            <button
+              type="button"
+              id="btn-download"
+              title="Simpan gambar hasil mewarnai dengan label nama (Pintasan: S)"
+              class="ink-button-sm inline-flex items-center justify-center bg-emerald-100 hover:bg-emerald-200 text-zinc-900 text-xs font-bold px-2 sm:px-2.5 py-1.5 rounded-lg cursor-pointer"
+            >
+              &#128190; <span class="hidden sm:inline ml-1">Simpan</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-sound"
+              title="Aktifkan / Matikan efek suara pulasan (Pintasan: M)"
+              class="ink-button-sm inline-flex items-center justify-center bg-white text-zinc-800 text-xs font-bold px-2 sm:px-2.5 py-1.5 rounded-lg cursor-pointer"
+            >
+              <span id="sound-icon">&#128266;</span>
+            </button>
+
+            <!-- Fullscreen Button -->
+            <button
+              type="button"
+              id="btn-fullscreen"
+              title="Mode Layar Penuh (Pintasan: F)"
+              class="ink-button-sm inline-flex items-center justify-center bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-lg cursor-pointer"
+            >
+              <span id="fullscreen-icon">&#x26F6;</span>
+              <span id="fullscreen-text" class="hidden sm:inline ml-1">Layar Penuh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Canvas Area (Centerpiece) -->
+        <div class="canvas-container relative w-full flex items-center justify-center my-auto overflow-hidden bg-zinc-50 rounded-xl border-2 border-zinc-900 shadow-inner">
+          <canvas
+            id="cv-main"
+            width="800"
+            height="560"
+            aria-label="Kanvas mewarnai interaktif"
+            class="w-full h-auto max-h-[70vh] block bg-white cursor-crosshair touch-manipulation transition-transform duration-100"
+          ></canvas>
+        </div>
+
+        <!-- Player Bottom Bar: Color Palette & Swatches Dock -->
+        <div class="mt-3 pt-3 border-t-2 border-zinc-900/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+            <span id="active-swatch" class="w-6 h-6 rounded-lg border-2 border-zinc-900 shrink-0 shadow-sm" style="background-color: #fca5a5;" aria-hidden="true"></span>
+            <div class="flex flex-col">
+              <span id="active-name" class="text-xs font-bold text-zinc-900 leading-tight">Merah Pastel</span>
+              <span id="paint-counter" class="text-[11px] font-semibold text-zinc-500 tabular-nums">0 bidang terwarnai</span>
+            </div>
+          </div>
+
+          <!-- The 12 Pastel Buckets -->
+          <div id="buckets" role="radiogroup" aria-label="Pilih warna ember" class="flex items-center justify-start sm:justify-end gap-1.5 overflow-x-auto w-full py-1"></div>
+        </div>
+
+        <!-- Keyboard Shortcut Hint Bar -->
+        <div class="pt-2 text-[11px] text-zinc-500 font-medium flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-1 border-t border-zinc-100 mt-2">
+          <span class="text-zinc-400">Pintasan:</span>
+          <span><kbd class="bg-zinc-100 border border-zinc-300 px-1 py-0.5 rounded font-mono text-[10px] text-zinc-700">F</kbd> Layar Penuh</span>
+          <span>&bull;</span>
+          <span><kbd class="bg-zinc-100 border border-zinc-300 px-1 py-0.5 rounded font-mono text-[10px] text-zinc-700">Ctrl+Z</kbd> Undo</span>
+          <span>&bull;</span>
+          <span><kbd class="bg-zinc-100 border border-zinc-300 px-1 py-0.5 rounded font-mono text-[10px] text-zinc-700">1-9</kbd> Ember Cat</span>
+          <span>&bull;</span>
+          <span><kbd class="bg-zinc-100 border border-zinc-300 px-1 py-0.5 rounded font-mono text-[10px] text-zinc-700">P</kbd> Cetak</span>
+          <span>&bull;</span>
+          <span><kbd class="bg-zinc-100 border border-zinc-300 px-1 py-0.5 rounded font-mono text-[10px] text-zinc-700">S</kbd> Simpan</span>
+          <span>&bull;</span>
+          <span><kbd class="bg-zinc-100 border border-zinc-300 px-1 py-0.5 rounded font-mono text-[10px] text-zinc-700">R</kbd> Reset</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. PLAYLIST / EPISODE SELECTOR (YOUTUBE STYLE) -->
+    <!-- ========================================== -->
+    <section aria-label="Pilihan Lembar Mewarnai Lainnya">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-zinc-900 flex items-center gap-2">
+          <span>&#127912;</span> Pilih Gambar Cerita Lainnya:
+        </h2>
+        <span class="text-xs font-semibold text-zinc-500">Klik untuk mengganti lembar</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Item 1: Storm (Default) -->
+        <button
+          type="button"
+          class="sheet-selector ink-card-sm rounded-xl p-2.5 text-left flex flex-col gap-2 hover:-translate-y-1 transition-transform border-2 border-zinc-900 cursor-pointer ring-2 ring-zinc-900 bg-amber-50"
+          data-src="../image/jesus-calms-the-storm-coloring-page.jpg"
+          data-title="Yesus Meredakan Badai"
+          data-passage="Markus 4:35-41"
+        >
+          <div class="w-full aspect-[4/3] bg-zinc-100 rounded-lg overflow-hidden border border-zinc-900 flex items-center justify-center">
+            <img src="../image/jesus-calms-the-storm-coloring-page.jpg" alt="Yesus Meredakan Badai" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p class="font-bold text-xs sm:text-sm text-zinc-900 truncate">Yesus Meredakan Badai</p>
+            <p class="text-[11px] text-zinc-500 font-semibold">Markus 4:35-41</p>
+          </div>
+        </button>
+
+        <!-- Item 2: Birth of Jesus -->
+        <button
+          type="button"
+          class="sheet-selector ink-card-sm rounded-xl p-2.5 text-left flex flex-col gap-2 hover:-translate-y-1 transition-transform border-2 border-zinc-900 cursor-pointer bg-white"
+          data-src="../image/birth-of-jesus-coloring-page.jpg"
+          data-title="Kelahiran Yesus di Betlehem"
+          data-passage="Lukas 2:1-20"
+        >
+          <div class="w-full aspect-[4/3] bg-zinc-100 rounded-lg overflow-hidden border border-zinc-900 flex items-center justify-center">
+            <img src="../image/birth-of-jesus-coloring-page.jpg" alt="Kelahiran Yesus di Betlehem" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p class="font-bold text-xs sm:text-sm text-zinc-900 truncate">Kelahiran Yesus</p>
+            <p class="text-[11px] text-zinc-500 font-semibold">Lukas 2:1-20</p>
+          </div>
+        </button>
+
+        <!-- Item 3: Jesus Heals the Sick -->
+        <button
+          type="button"
+          class="sheet-selector ink-card-sm rounded-xl p-2.5 text-left flex flex-col gap-2 hover:-translate-y-1 transition-transform border-2 border-zinc-900 cursor-pointer bg-white"
+          data-src="../image/jesus-heals-the-sick-coloring-page.jpg"
+          data-title="Yesus Menyembuhkan Orang Sakit"
+          data-passage="Matius 8:16-17"
+        >
+          <div class="w-full aspect-[4/3] bg-zinc-100 rounded-lg overflow-hidden border border-zinc-900 flex items-center justify-center">
+            <img src="../image/jesus-heals-the-sick-coloring-page.jpg" alt="Yesus Menyembuhkan Orang Sakit" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p class="font-bold text-xs sm:text-sm text-zinc-900 truncate">Yesus Menyembuhkan</p>
+            <p class="text-[11px] text-zinc-500 font-semibold">Matius 8:16-17</p>
+          </div>
+        </button>
+
+        <!-- Item 4: Church Volunteer -->
+        <button
+          type="button"
+          class="sheet-selector ink-card-sm rounded-xl p-2.5 text-left flex flex-col gap-2 hover:-translate-y-1 transition-transform border-2 border-zinc-900 cursor-pointer bg-white"
+          data-src="../image/church-volunteer-coloring-page.jpg"
+          data-title="Pelayan & Relawan Gereja"
+          data-passage="1 Petrus 4:10"
+        >
+          <div class="w-full aspect-[4/3] bg-zinc-100 rounded-lg overflow-hidden border border-zinc-900 flex items-center justify-center">
+            <img src="../image/church-volunteer-coloring-page.jpg" alt="Pelayan & Relawan Gereja" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p class="font-bold text-xs sm:text-sm text-zinc-900 truncate">Pelayan Gereja</p>
+            <p class="text-[11px] text-zinc-500 font-semibold">1 Petrus 4:10</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. TITLE, CREATOR, & ACTION BAR (YOUTUBE STYLE) -->
+    <!-- ========================================== -->
+    <section class="space-y-4">
+      <div>
+        <h1 id="page-display-title" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 leading-tight">
+          Mewarnai Yesus Meredakan Badai — Game Mewarnai Alkitab Online
+        </h1>
+        <p class="text-xs sm:text-sm font-semibold text-zinc-500 mt-1">
+          Edukasi Kristiani &amp; Kreativitas Anak &bull; Format Digital Interaktif &bull; Gratis
+        </p>
+      </div>
+
+      <!-- Creator strip -->
+      <div class="ink-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl border-2 border-zinc-900 bg-amber-300 font-display font-bold text-xl flex items-center justify-center shadow-[2px_2px_0_#18181B] shrink-0">
+            SL
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-bold text-base text-zinc-900">sukalogika</span>
+              <span class="text-xs bg-zinc-900 text-white rounded-full px-1.5 py-0.2 font-semibold">✓</span>
+            </div>
+            <p class="text-xs text-zinc-600">Henky Adlin Shan &bull; Karya Kreatif &amp; Edukasi Kristiani</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="https://trakteer.id/sukalogika"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ink-button inline-flex items-center gap-1.5 bg-zinc-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl whitespace-nowrap"
+          >
+            <span>Dukung di Trakteer</span> &#8599;
+          </a>
+          <button
+            type="button"
+            id="btn-share"
+            class="ink-button inline-flex items-center gap-1.5 bg-white text-zinc-900 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl whitespace-nowrap cursor-pointer"
+          >
+            <span>&#128279; Bagikan</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. DESCRIPTION & SEO / CERITA ALKITAB BOX -->
+    <!-- ========================================== -->
+    <article class="ink-card rounded-2xl p-5 sm:p-7 space-y-6">
+      
+      <!-- Cerita Alkitab Utama -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">&#128214;</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-zinc-900">
+            Kisah Alkitab: &ldquo;Diam! Tenanglah!&rdquo; (Markus 4:35-41)
+          </h2>
+        </div>
+
+        <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+          Suatu petang setelah seharian mengajar orang banyak, Yesus mengajak murid-murid-Nya: <em class="font-semibold text-zinc-900">&ldquo;Marilah kita bertolak ke seberang.&rdquo;</em> Mereka pun berlayar mengarungi Danau Galilea. Ketika perahu berada di tengah danau, tiba-tiba mengamuklah taufan yang sangat dahsyat. Ombak besar menyembur masuk ke dalam perahu, hingga perahu mulai penuh dengan air.
+        </p>
+
+        <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+          Di saat murid-murid panik ketakutan, Yesus sedang tidur nyenyak di buritan beralaskan bantal. Dengan gemetar mereka membangunkan Dia dan berseru: <em class="font-semibold text-zinc-900">&ldquo;Guru, tidak pedulikah Engkau kalau kita binasa?&rdquo;</em> Yesus pun bangun, menghardik angin itu dan berkata kepada danau: <strong class="font-semibold text-zinc-900">&ldquo;Diam! Tenanglah!&rdquo;</strong> Seketika itu juga angin reda dan danau menjadi teduh sekali.
+        </p>
+
+        <blockquote class="border-l-4 border-zinc-900 pl-4 py-1 italic font-semibold text-zinc-800 text-sm sm:text-base bg-[#FAF6EF] rounded-r-lg">
+          &ldquo;Lalu Ia berkata kepada mereka: 'Mengapa kamu begitu takut? Mengapa kamu tidak percaya?' Mereka menjadi sangat takut dan berkata seorang kepada yang lain: 'Siapa gerangan orang ini, sehingga angin dan danau pun taat kepada-Nya?'&rdquo;
+          <span class="block not-italic text-xs text-zinc-500 font-bold mt-1">— Markus 4:40-41</span>
+        </blockquote>
+      </div>
+
+      <!-- Nilai Moral & Refleksi Anak -->
+      <div class="border-t-2 border-zinc-900/10 pt-5 space-y-3">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 flex items-center gap-2">
+          <span>&#10024;</span> Pesan Moral untuk Anak &amp; Keluarga
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="bg-[#FAF6EF] border-2 border-zinc-900 rounded-xl p-3.5 space-y-1">
+            <h4 class="font-bold text-sm text-zinc-900">1. Yesus Menyertai Kita</h4>
+            <p class="text-xs text-zinc-600 leading-relaxed">Meskipun masalah datang seperti badai kencang, Tuhan tidak pernah meninggalkan perahu kehidupan kita.</p>
+          </div>
+          <div class="bg-[#FAF6EF] border-2 border-zinc-900 rounded-xl p-3.5 space-y-1">
+            <h4 class="font-bold text-sm text-zinc-900">2. Kuasa di Atas Alam</h4>
+            <p class="text-xs text-zinc-600 leading-relaxed">Bahkan ombak dan angin taat pada suara Firman Yesus. Tidak ada hal mustahil bagi Tuhan.</p>
+          </div>
+          <div class="bg-[#FAF6EF] border-2 border-zinc-900 rounded-xl p-3.5 space-y-1">
+            <h4 class="font-bold text-sm text-zinc-900">3. Percaya Mengalahkan Takut</h4>
+            <p class="text-xs text-zinc-600 leading-relaxed">Saat merasa takut atau cemas, kita bisa datang kepada Tuhan dalam doa dengan keyakinan penuh.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Petunjuk Fitur Game Player (SEO / Guide) -->
+      <div class="border-t-2 border-zinc-900/10 pt-5 space-y-3">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 flex items-center gap-2">
+          <span>&#127918;</span> Cara Memainkan Game Mewarnai Digital
+        </h3>
+        <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-zinc-700 leading-relaxed">
+          <li><strong>Pilih Ember Warna:</strong> Klik salah satu dari 12 ember cat pastel di bagian bawah game player (atau tekan angka <strong>1 - 9</strong> di keyboard).</li>
+          <li><strong>Sentuh / Klik Bidang Gambar:</strong> Arahkan kuas ke bidang putih yang ingin diwarnai. Cat akan otomatis mengalir mengisi area secara rapi (teknik <em>smart flood-fill</em>).</li>
+          <li><strong>Mode Layar Penuh (Fullscreen):</strong> Klik tombol <strong class="text-zinc-900">Layar Penuh</strong> (atau tekan huruf <strong>F</strong>) untuk tampilan fokus maksimal tanpa gangguan.</li>
+          <li><strong>Tombol Undo &amp; Reset:</strong> Tekan <strong class="text-zinc-900">Ctrl+Z</strong> untuk membatalkan langkah, atau tekan <strong class="text-zinc-900">R</strong> untuk reset kanvas ke putih.</li>
+          <li><strong>Cetak Kertas (Print):</strong> Tekan tombol <strong class="text-zinc-900">Cetak</strong> (atau tekan huruf <strong>P</strong>) untuk langsung mencetak lembar gambar ke kertas ukuran A4.</li>
+          <li><strong>Simpan Hasil Karya:</strong> Tekan tombol <strong class="text-zinc-900">Simpan</strong> (atau tekan huruf <strong>S</strong>) untuk mengunduh gambar hasil karya lengkap dengan label watermark tanggal.</li>
+        </ul>
+      </div>
+
+      <!-- Seri Buku Cetak PDF Trakteer Promo Banner -->
+      <div class="border-t-2 border-zinc-900/10 pt-5">
+        <div class="bg-amber-100 border-2 border-zinc-900 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="space-y-1 text-center sm:text-left">
+            <h4 class="font-display text-base sm:text-lg font-bold text-zinc-900">Butuh Lembar Mewarnai Fisik untuk Sekolah Minggu?</h4>
+            <p class="text-xs sm:text-sm text-zinc-700">Tersedia bundel PDF siap cetak resolusi tinggi di Trakteer sukalogika. Cocok untuk aktivitas ibadah anak dan keluarga di rumah.</p>
+          </div>
+          <a
+            href="https://trakteer.id/sukalogika"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ink-button inline-flex items-center gap-1.5 bg-zinc-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl whitespace-nowrap shrink-0"
+          >
+            Lihat di Trakteer &#8599;
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 border-t-2 border-zinc-900 py-8 px-4 sm:px-6 text-center text-sm text-zinc-700">
+    <div class="max-w-5xl mx-auto space-y-1.5">
+      <p class="font-semibold text-zinc-900">&copy; 2026 sukalogika &bull; Henky Adlin Shan</p>
+      <p class="text-xs text-zinc-600 italic">&ldquo;Diam! Tenanglah!&rdquo; &mdash; Markus 4:39</p>
+      <div class="pt-2 text-xs font-semibold text-zinc-500">
+        <a href="../index.html" class="underline hover:text-zinc-900">Beranda sukalogika</a> &bull;
+        <a href="https://trakteer.id/sukalogika" target="_blank" rel="noopener noreferrer" class="underline hover:text-zinc-900">Trakteer</a> &bull;
+        <a href="https://youtube.com/@sukalogika" target="_blank" rel="noopener noreferrer" class="underline hover:text-zinc-900">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    // ==========================================
+    // DATA & PALETTE CONFIG
+    // ==========================================
+    const COLORS = [
+      { hex: "#fca5a5", name: "Merah Pastel" },
+      { hex: "#fdba74", name: "Oranye Pastel" },
+      { hex: "#fef08a", name: "Kuning Pastel" },
+      { hex: "#bef264", name: "Hijau Muda" },
+      { hex: "#86efac", name: "Hijau Pastel" },
+      { hex: "#93c5fd", name: "Biru Pastel" },
+      { hex: "#c4b5fd", name: "Ungu Pastel" },
+      { hex: "#f9a8d4", name: "Merah Muda" },
+      { hex: "#d6b89e", name: "Cokelat Pastel" },
+      { hex: "#d6d3d1", name: "Abu-abu Pastel" },
+      { hex: "#78716c", name: "Hitam Arang" },
+      { hex: "#ffffff", name: "Putih (Hapus)" },
+    ];
+
+    let selectedColor = COLORS[0].hex;
+    let soundOn = true;
+    let paintCount = 0;
+    let audioCtx = null;
+    let undoStack = [];
+    const MAX_UNDO = 15;
+
+    const cv = document.getElementById("cv-main");
+    const ctx = cv.getContext("2d", { willReadFrequently: true });
+    let originalImageData = null;
+    let currentImageSrc = "../image/jesus-calms-the-storm-coloring-page.jpg";
+
+    // Audio SFX
+    function blip() {
+      if (!soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.exponentialRampToValueAtTime(780, t + 0.08);
+        gain.gain.setValueAtTime(0.08, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.15);
+      } catch (err) {}
+    }
+
+    // Paint Bucket SVG Icon
+    function bucketSVG(hex) {
+      const shade = hex.toLowerCase() === "#ffffff" ? "#e4e4e7" : "rgba(0,0,0,0.16)";
+      return `
+        <svg viewBox="0 0 64 64" class="w-6 h-6 sm:w-7 sm:h-7 pointer-events-none" aria-hidden="true">
+          <path d="M14 24 Q32 -2 50 24" fill="none" stroke="#18181B" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M11 24 H53 L47 56 Q32 62 17 56 Z" fill="${hex}" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M20 25 V35 Q20 39 23.5 39 Q27 39 27 34 V25 Z" fill="${hex}" stroke="#18181B" stroke-width="2.4" stroke-linejoin="round" />
+          <ellipse cx="32" cy="24" rx="21" ry="5.8" fill="${hex}" stroke="#18181B" stroke-width="3.2" />
+          <ellipse cx="32" cy="24" rx="15" ry="3.2" fill="${shade}" />
+        </svg>
+      `;
+    }
+
+    function bumpCount() {
+      paintCount += 1;
+      const counterEl = document.getElementById("paint-counter");
+      if (counterEl) {
+        counterEl.textContent = paintCount + " bidang terwarnai";
+      }
+      updateUndoButtonState();
+    }
+
+    function updateUndoButtonState() {
+      const btnUndo = document.getElementById("btn-undo");
+      if (btnUndo) {
+        btnUndo.disabled = undoStack.length === 0;
+      }
+    }
+
+    // Render 12 Buckets
+    function initBuckets() {
+      const bucketsEl = document.getElementById("buckets");
+      if (!bucketsEl) return;
+      renderBuckets();
+    }
+
+    function renderBuckets() {
+      const bucketsEl = document.getElementById("buckets");
+      const swatchEl = document.getElementById("active-swatch");
+      const nameEl = document.getElementById("active-name");
+      if (!bucketsEl) return;
+
+      bucketsEl.innerHTML = "";
+      COLORS.forEach((c, index) => {
+        const isSelected = c.hex.toLowerCase() === selectedColor.toLowerCase();
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", String(isSelected));
+        btn.title = `${c.name} (Pintasan: ${index < 9 ? index + 1 : (index === 9 ? '0' : (index === 10 ? '-' : '='))})`;
+        btn.className =
+          "shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center cursor-pointer transition-transform duration-120 border border-zinc-900 " +
+          (isSelected
+            ? "bg-zinc-900/10 ring-2 ring-zinc-900 -translate-y-1 scale-105 shadow-sm"
+            : "hover:-translate-y-0.5 hover:bg-zinc-900/5 bg-white");
+        btn.innerHTML = bucketSVG(c.hex);
+        btn.addEventListener("click", () => {
+          selectColorByIndex(index);
+        });
+        bucketsEl.appendChild(btn);
+      });
+    }
+
+    function selectColorByIndex(index) {
+      if (index < 0 || index >= COLORS.length) return;
+      const c = COLORS[index];
+      selectedColor = c.hex;
+      const swatchEl = document.getElementById("active-swatch");
+      const nameEl = document.getElementById("active-name");
+      if (swatchEl) swatchEl.style.backgroundColor = c.hex;
+      if (nameEl) nameEl.textContent = c.name;
+      renderBuckets();
+    }
+
+    // Color conversion
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const full =
+        clean.length === 3
+          ? clean.split("").map((ch) => ch + ch).join("")
+          : clean;
+      return [
+        parseInt(full.slice(0, 2), 16) || 255,
+        parseInt(full.slice(2, 4), 16) || 255,
+        parseInt(full.slice(4, 6), 16) || 255,
+      ];
+    }
+
+    // Flood Fill Algorithm
+    function floodFill(ctx, orig, sx, sy, hex) {
+      const w = ctx.canvas.width;
+      const h = ctx.canvas.height;
+      if (sx < 0 || sy < 0 || sx >= w || sy >= h) return false;
+
+      const img = ctx.getImageData(0, 0, w, h);
+      const d = img.data;
+      const o = orig.data;
+      const i0 = (sy * w + sx) * 4;
+
+      const isLine = (i) => (o[i] + o[i + 1] + o[i + 2]) / 3 < 95;
+      if (isLine(i0)) return false;
+
+      const sr = d[i0];
+      const sg = d[i0 + 1];
+      const sb = d[i0 + 2];
+      const [r, g, b] = hexToRgb(hex);
+
+      if (Math.abs(sr - r) + Math.abs(sg - g) + Math.abs(sb - b) < 12) return false;
+
+      // Save snapshot for Undo
+      saveUndoState();
+
+      const ok = (i) =>
+        Math.abs(d[i] - sr) + Math.abs(d[i + 1] - sg) + Math.abs(d[i + 2] - sb) <= 140 &&
+        !isLine(i);
+
+      const seen = new Uint8Array(w * h);
+      const st = [sx, sy];
+
+      while (st.length) {
+        const y = st.pop();
+        let x = st.pop();
+        let k = y * w + x;
+
+        while (x > 0 && !seen[k - 1] && ok((k - 1) * 4)) {
+          x -= 1;
+          k -= 1;
+        }
+
+        let up = false;
+        let dn = false;
+        while (x < w && !seen[k] && ok(k * 4)) {
+          seen[k] = 1;
+          const idx = k * 4;
+          d[idx] = r;
+          d[idx + 1] = g;
+          d[idx + 2] = b;
+          d[idx + 3] = 255;
+
+          if (y > 0) {
+            const u = k - w;
+            if (!seen[u] && ok(u * 4)) {
+              if (!up) {
+                st.push(x, y - 1);
+                up = true;
+              }
+            } else {
+              up = false;
+            }
+          }
+
+          if (y < h - 1) {
+            const v = k + w;
+            if (!seen[v] && ok(v * 4)) {
+              if (!dn) {
+                st.push(x, y + 1);
+                dn = true;
+              }
+            } else {
+              dn = false;
+            }
+          }
+
+          x += 1;
+          k += 1;
+        }
+      }
+
+      ctx.putImageData(img, 0, 0);
+      return true;
+    }
+
+    function saveUndoState() {
+      const currentSnap = ctx.getImageData(0, 0, cv.width, cv.height);
+      undoStack.push(currentSnap);
+      if (undoStack.length > MAX_UNDO) {
+        undoStack.shift();
+      }
+      updateUndoButtonState();
+    }
+
+    // Load Image to Canvas
+    function loadCanvasImage(src) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        const s = Math.min((cv.width - 24) / img.width, (cv.height - 24) / img.height);
+        const dw = img.width * s;
+        const dh = img.height * s;
+        ctx.drawImage(img, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+        originalImageData = ctx.getImageData(0, 0, cv.width, cv.height);
+        undoStack = [];
+        updateUndoButtonState();
+      };
+      img.onerror = () => {
+        drawFallbackCanvas();
+        originalImageData = ctx.getImageData(0, 0, cv.width, cv.height);
+        undoStack = [];
+        updateUndoButtonState();
+      };
+      img.src = src;
+    }
+
+    // Fallback Canvas if image fails
+    function drawFallbackCanvas() {
+      const w = cv.width;
+      const h = cv.height;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#18181B";
+      ctx.lineWidth = 6;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+
+      [210, 178, 146].forEach((r) => {
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.68, r, Math.PI, 0, false);
+        ctx.stroke();
+      });
+
+      ctx.beginPath();
+      ctx.arc(640, 96, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, 385);
+      ctx.quadraticCurveTo(210, 290, 420, 370);
+      ctx.quadraticCurveTo(610, 305, w, 365);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Pointer Interaction on Canvas
+    cv.addEventListener("pointerdown", (e) => {
+      if (!originalImageData) return;
+      const r = cv.getBoundingClientRect();
+      const px = Math.floor(((e.clientX - r.left) / r.width) * cv.width);
+      const py = Math.floor(((e.clientY - r.top) / r.height) * cv.height);
+      if (floodFill(ctx, originalImageData, px, py, selectedColor)) {
+        bumpCount();
+        blip();
+        cv.classList.add("scale-[1.01]");
+        setTimeout(() => cv.classList.remove("scale-[1.01]"), 120);
+      }
+    });
+
+    // Reset Canvas Action
+    function resetCanvas() {
+      if (!originalImageData) return;
+      saveUndoState();
+      ctx.putImageData(originalImageData, 0, 0);
+      paintCount = 0;
+      const counterEl = document.getElementById("paint-counter");
+      if (counterEl) counterEl.textContent = "0 bidang terwarnai";
+      blip();
+    }
+    document.getElementById("btn-reset").addEventListener("click", resetCanvas);
+
+    // Undo Action
+    function triggerUndo() {
+      if (undoStack.length === 0) return;
+      const prev = undoStack.pop();
+      ctx.putImageData(prev, 0, 0);
+      updateUndoButtonState();
+      blip();
+    }
+    document.getElementById("btn-undo").addEventListener("click", triggerUndo);
+
+    // Download/Save Canvas with Beautiful Watermark
+    function saveWithWatermark() {
+      const title = document.getElementById("active-image-title").textContent.trim();
+      const now = new Date();
+      const months = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const dateStr = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+      // Create off-screen canvas
+      const outCv = document.createElement("canvas");
+      outCv.width = cv.width;
+      outCv.height = cv.height;
+      const outCtx = outCv.getContext("2d");
+
+      // Draw colored canvas
+      outCtx.drawImage(cv, 0, 0);
+
+      // Watermark bar bottom
+      const barHeight = 36;
+      outCtx.fillStyle = "rgba(24, 24, 27, 0.88)";
+      outCtx.fillRect(0, outCv.height - barHeight, outCv.width, barHeight);
+
+      // Yellow accent strip
+      outCtx.fillStyle = "#f59e0b";
+      outCtx.fillRect(0, outCv.height - barHeight, outCv.width, 3);
+
+      // Left text: Title
+      outCtx.fillStyle = "#FFFFFF";
+      outCtx.font = "bold 13px 'Plus Jakarta Sans', system-ui, sans-serif";
+      outCtx.textBaseline = "middle";
+      outCtx.fillText(`🎨 ${title}`, 16, outCv.height - barHeight / 2 + 1);
+
+      // Right text: Branding & Date
+      outCtx.textAlign = "right";
+      outCtx.font = "12px 'Plus Jakarta Sans', system-ui, sans-serif";
+      outCtx.fillStyle = "#E4E4E7";
+      outCtx.fillText(`sukalogika.com • ${dateStr}`, outCv.width - 16, outCv.height - barHeight / 2 + 1);
+
+      // Trigger download
+      const cleanTitle = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const link = document.createElement("a");
+      link.download = `karya-${cleanTitle || "mewarnai-yesus"}.png`;
+      link.href = outCv.toDataURL("image/png");
+      link.click();
+      blip();
+    }
+    document.getElementById("btn-download").addEventListener("click", saveWithWatermark);
+
+    // Print Canvas A4
+    function printCurrentCanvas() {
+      const title = document.getElementById("active-image-title").textContent.trim();
+      const dataUrl = cv.toDataURL("image/png");
+
+      const printWin = window.open("", "_blank");
+      if (!printWin) {
+        window.print();
+        return;
+      }
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8">
+          <title>Cetak - ${title} | sukalogika</title>
+          <style>
+            @page {
+              size: A4 landscape;
+              margin: 8mm;
+            }
+            * {
+              box-sizing: border-box;
+            }
+            body {
+              font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+              margin: 0;
+              padding: 12px;
+              text-align: center;
+              color: #18181b;
+              background: #fff;
+            }
+            .header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              border-bottom: 2px solid #18181b;
+              padding-bottom: 6px;
+              margin-bottom: 12px;
+            }
+            .title {
+              font-size: 18px;
+              font-weight: bold;
+              margin: 0;
+            }
+            .brand {
+              font-size: 13px;
+              font-weight: bold;
+              color: #4b5563;
+            }
+            .img-box {
+              width: 100%;
+              max-height: 80vh;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+            img {
+              max-width: 100%;
+              max-height: 78vh;
+              object-fit: contain;
+              border: 2px solid #18181b;
+              border-radius: 8px;
+            }
+            .footer {
+              margin-top: 10px;
+              font-size: 12px;
+              color: #4b5563;
+              display: flex;
+              justify-content: space-between;
+              border-top: 1px dashed #9ca3af;
+              padding-top: 6px;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1 class="title">${title}</h1>
+            <span class="brand">sukalogika.com</span>
+          </div>
+          <div class="img-box">
+            <img src="${dataUrl}" alt="${title}" onload="setTimeout(function(){ window.print(); window.close(); }, 350);" />
+          </div>
+          <div class="footer">
+            <span>Nama Anak: ____________________________</span>
+            <span>Seri Mewarnai Cerita Alkitab &bull; Trakteer.id/sukalogika</span>
+          </div>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+      blip();
+    }
+    document.getElementById("btn-print").addEventListener("click", printCurrentCanvas);
+
+    // Sound Toggle
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("sound-icon").textContent = soundOn ? "🔊" : "🔇";
+      document.getElementById("btn-sound").title = soundOn ? "Suara Nyala (Pintasan: M)" : "Suara Mati (Pintasan: M)";
+    }
+    document.getElementById("btn-sound").addEventListener("click", toggleSound);
+
+    // Fullscreen Toggle
+    const playerWrapper = document.getElementById("game-player-wrapper");
+
+    function isFullscreenActive() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+    }
+
+    function updateFullscreenUI() {
+      const active = isFullscreenActive();
+      const icon = document.getElementById("fullscreen-icon");
+      const text = document.getElementById("fullscreen-text");
+      if (active) {
+        icon.innerHTML = "&#x2716;";
+        if (text) text.textContent = "Keluar Layar";
+      } else {
+        icon.innerHTML = "&#x26F6;";
+        if (text) text.textContent = "Layar Penuh";
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!isFullscreenActive()) {
+        if (playerWrapper.requestFullscreen) {
+          playerWrapper.requestFullscreen();
+        } else if (playerWrapper.webkitRequestFullscreen) {
+          playerWrapper.webkitRequestFullscreen();
+        } else if (playerWrapper.msRequestFullscreen) {
+          playerWrapper.msRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) {
+          document.msExitFullscreen();
+        }
+      }
+    }
+    document.getElementById("btn-fullscreen").addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", updateFullscreenUI);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenUI);
+
+    // Keyboard Shortcuts Engine (YouTube Style)
+    window.addEventListener("keydown", (e) => {
+      // Ignore if typing in text inputs
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+      // Ctrl+Z or Cmd+Z -> Undo
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        triggerUndo();
+        return;
+      }
+
+      // Ctrl+S or Cmd+S -> Save
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        saveWithWatermark();
+        return;
+      }
+
+      // Ctrl+P or Cmd+P -> Print
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        printCurrentCanvas();
+        return;
+      }
+
+      // Standalone single keys
+      const key = e.key.toLowerCase();
+      if (key === "f") {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (key === "r") {
+        e.preventDefault();
+        resetCanvas();
+      } else if (key === "m") {
+        e.preventDefault();
+        toggleSound();
+      } else if (key === "p" && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        printCurrentCanvas();
+      } else if (key === "s" && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        saveWithWatermark();
+      } else if (key >= "1" && key <= "9") {
+        const idx = parseInt(key, 10) - 1;
+        if (idx < COLORS.length) selectColorByIndex(idx);
+      } else if (key === "0") {
+        if (COLORS.length >= 10) selectColorByIndex(9);
+      } else if (key === "-") {
+        if (COLORS.length >= 11) selectColorByIndex(10);
+      } else if (key === "=") {
+        if (COLORS.length >= 12) selectColorByIndex(11);
+      }
+    });
+
+    // Share Button
+    const btnShare = document.getElementById("btn-share");
+    if (btnShare) {
+      btnShare.addEventListener("click", () => {
+        if (navigator.share) {
+          navigator.share({
+            title: document.title,
+            text: "Ayo bermain mewarnai cerita Alkitab online di sukalogika!",
+            url: window.location.href,
+          }).catch(() => {});
+        } else {
+          navigator.clipboard.writeText(window.location.href);
+          alert("Tautan game mewarnai berhasil disalin ke papan klip!");
+        }
+      });
+    }
+
+    // Sheet / Picture Selector ("Episodes / Videos" selector)
+    const sheetButtons = document.querySelectorAll(".sheet-selector");
+    sheetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sheetButtons.forEach((b) => {
+          b.classList.remove("ring-2", "ring-zinc-900", "bg-amber-50");
+          b.classList.add("bg-white");
+        });
+        btn.classList.add("ring-2", "ring-zinc-900", "bg-amber-50");
+        btn.classList.remove("bg-white");
+
+        const newSrc = btn.dataset.src;
+        const title = btn.dataset.title;
+        currentImageSrc = newSrc;
+
+        document.getElementById("active-image-title").textContent = title;
+        document.getElementById("page-display-title").textContent = "Mewarnai: " + title + " — Game Alkitab Online";
+        
+        loadCanvasImage(newSrc);
+        paintCount = 0;
+        const counterEl = document.getElementById("paint-counter");
+        if (counterEl) counterEl.textContent = "0 bidang terwarnai";
+        blip();
+      });
+    });
+
+    // Initialize on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      initBuckets();
+      loadCanvasImage(currentImageSrc);
+    });
+  </script>
+</body>
+</html>
