@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text-to-Video Studio — Render Teks, JPEG &amp; MP4 Editor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- MP4 Muxer for true H.264/AAC .mp4 export via WebCodecs (with automatic MediaRecorder fallback if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar / Stepper -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">🎬</span>
+        <div>
+          <h1>Text-to-Video Studio</h1>
+          <p class="brand-sub">Teks &rarr; Preview &rarr; JPEG &rarr; Video Editor &rarr; MP4 / ZIP</p>
+        </div>
+      </div>
+
+      <nav class="stepper" aria-label="Workflow Steps">
+        <button id="btnStep1" class="step-pill active" data-step="1">
+          <span class="step-num">1</span>
+          <span>Teks &amp; Render JPEG</span>
+        </button>
+        <span class="step-arrow">&rarr;</span>
+        <button id="btnStep2" class="step-pill" data-step="2">
+          <span class="step-num">2</span>
+          <span>Video Editor &amp; Audio</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btnDownloadZipTop" class="btn btn-secondary" disabled title="Download semua gambar JPEG sebagai .zip">
+          📦 Export .ZIP
+        </button>
+        <button id="btnGoNextTop" class="btn btn-primary" disabled title="Lanjut ke Video Editor">
+          Export to Next (Editor) &rarr;
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: TEXT TO JPEG STUDIO                              -->
+    <!-- ========================================================= -->
+    <main id="stage1" class="stage active">
+      <div class="studio-grid">
+        <!-- Left Panel: Textarea & Styling Controls -->
+        <section class="panel panel-controls">
+          <div class="panel-header">
+            <h2>1. Input Teks &amp; Pengaturan Slide</h2>
+            <span id="slideCountBadge" class="badge">0 Slide</span>
+          </div>
+
+          <div class="form-group">
+            <label for="textInput">Masukkan Teks (Slide)</label>
+            <textarea id="textInput" rows="9" placeholder="Tulis teks Anda di sini...&#10;Pisahkan antar slide sesuai mode pemisah di bawah."></textarea>
+            <div class="helper-row">
+              <label class="inline-label" for="splitMode">Pemisah Slide:</label>
+              <select id="splitMode">
+                <option value="separator">Garis "---" (Tiga Strip)</option>
+                <option value="blankline">Baris Kosong (Paragraf)</option>
+                <option value="line">Setiap Baris Baru</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="controls-scroll">
+            <div class="control-row">
+              <div class="form-group">
+                <label for="aspectRatio">Ukuran / Rasio</label>
+                <select id="aspectRatio">
+                  <option value="1280x720">16:9 HD (1280&times;720)</option>
+                  <option value="1920x1080">16:9 Full HD (1920&times;1080)</option>
+                  <option value="1080x1920">9:16 Reels/TikTok (1080&times;1920)</option>
+                  <option value="1080x1080">1:1 Square (1080&times;1080)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fontFamily">Font</label>
+                <select id="fontFamily">
+                  <option value="'Segoe UI', system-ui, sans-serif">Modern Sans</option>
+                  <option value="Georgia, 'Times New Roman', serif">Classic Serif</option>
+                  <option value="'Trebuchet MS', sans-serif">Clean Display</option>
+                  <option value="'Courier New', monospace">Typewriter Mono</option>
+                  <option value="Impact, 'Arial Black', sans-serif">Bold Impact</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="form-group">
+                <label for="fontSize">Ukuran Teks (<span id="fontSizeVal">56</span>px)</label>
+                <input type="range" id="fontSize" min="24" max="120" value="56" />
+              </div>
+
+              <div class="form-group">
+                <label for="textAlign">Rata Teks</label>
+                <select id="textAlign">
+                  <option value="center">Tengah (Center)</option>
+                  <option value="left">Kiri (Left)</option>
+                  <option value="right">Kanan (Right)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="textValign">Valign (Vertikal)</label>
+                <select id="textValign">
+                  <option value="top">Atas (Top)</option>
+                  <option value="middle" selected>Tengah (Middle)</option>
+                  <option value="bottom">Bawah (Bottom)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="form-group">
+                <label for="bgTheme">Tema Background</label>
+                <select id="bgTheme">
+                  <option value="midnight">Midnight Gradient</option>
+                  <option value="sunset">Sunset Warm</option>
+                  <option value="emerald">Emerald Deep</option>
+                  <option value="royal">Royal Purple</option>
+                  <option value="minimal-light">Minimal Light</option>
+                  <option value="solid">Warna Solid Custom</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="bgColor">Warna Background</label>
+                <input type="color" id="bgColor" value="#1e293b" />
+              </div>
+
+              <div class="form-group">
+                <label for="textColor">Warna Teks</label>
+                <input type="color" id="textColor" value="#ffffff" />
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="form-group checkbox-group">
+                <label><input type="checkbox" id="showSlideNum" checked /> Tampilkan Nomor Slide</label>
+                <label><input type="checkbox" id="textShadow" checked /> Efek Bayangan Teks</label>
+              </div>
+              <div class="form-group">
+                <label for="jpegQuality">Kualitas JPEG (<span id="jpegQualityVal">92</span>%)</label>
+                <input type="range" id="jpegQuality" min="60" max="100" value="92" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bgImageInput">Background Gambar Custom (Opsional)</label>
+              <div class="file-inline">
+                <input type="file" id="bgImageInput" accept="image/*" />
+                <button id="btnClearBgImage" class="btn btn-ghost btn-sm" type="button">Hapus</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button id="btnRenderJpeg" class="btn btn-primary btn-lg" type="button">
+              🖼️ Render Semua ke JPEG
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Panel: Live Preview & Rendered JPEG Gallery -->
+        <section class="panel panel-preview">
+          <div class="panel-header">
+            <h2>2. Live Preview &amp; Hasil JPEG</h2>
+            <div class="preview-nav">
+              <button id="btnResetTextPos" class="btn btn-ghost btn-xs" type="button" title="Kembalikan teks ke tengah">↺ Reset Posisi</button>
+              <button id="btnPrevSlide" class="btn btn-ghost btn-sm" type="button">&larr; Prev</button>
+              <span id="previewSlideIndicator">Slide 1 / 1</span>
+              <button id="btnNextSlide" class="btn btn-ghost btn-sm" type="button">Next &rarr;</button>
+            </div>
+          </div>
+
+          <div class="live-preview-box">
+            <canvas id="previewCanvas" width="1280" height="720"></canvas>
+            <div class="preview-drag-hint">✋ Klik &amp; geser teks langsung pada gambar untuk mengatur posisi</div>
+          </div>
+
+          <div class="gallery-section">
+            <div class="gallery-header">
+              <h3>Hasil Render JPEG (<span id="renderedCount">0</span>)</h3>
+              <div class="gallery-actions">
+                <button id="btnDownloadZipGallery" class="btn btn-secondary btn-sm" disabled type="button">
+                  📦 Download .ZIP Gambar
+                </button>
+                <button id="btnExportNextGallery" class="btn btn-accent btn-sm" disabled type="button">
+                  Export to Next (Video Editor) &rarr;
+                </button>
+              </div>
+            </div>
+            <div id="jpegGallery" class="jpeg-gallery empty-state">
+              <p>Belum ada gambar JPEG yang di-render. Klik <strong>"Render Semua ke JPEG"</strong> di sebelah kiri.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: VIDEO EDITOR & TIMELINE                          -->
+    <!-- ========================================================= -->
+    <main id="stage2" class="stage">
+      <div class="editor-layout">
+        <!-- Top Half: Video Player Preview + Audio & Export Controls -->
+        <div class="editor-top">
+          <!-- Video Player -->
+          <section class="panel player-panel">
+            <div class="panel-header">
+              <h2>Preview Video</h2>
+              <div class="player-meta">
+                <span id="playerTimeDisplay" class="mono">00:00.0 / 00:00.0</span>
+                <select id="transitionSelect" title="Efek Transisi Antar Gambar">
+                  <option value="none">Transisi: Cut (Langsung)</option>
+                  <option value="fade" selected>Transisi: Crossfade</option>
+                  <option value="slide">Transisi: Slide Kiri</option>
+                  <option value="zoom">Transisi: Zoom Halus</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="player-viewport">
+              <canvas id="playerCanvas" width="1280" height="720"></canvas>
+            </div>
+
+            <div class="player-controls">
+              <button id="btnPlayPause" class="btn btn-primary" type="button">▶ Play</button>
+              <button id="btnStop" class="btn btn-secondary" type="button">⏹ Stop</button>
+              <input id="playerScrubber" type="range" min="0" max="1000" value="0" />
+              <button id="btnBackToStage1" class="btn btn-ghost btn-sm" type="button">&larr; Edit Teks</button>
+            </div>
+          </section>
+
+          <!-- Audio & Export Panel -->
+          <section class="panel audio-panel">
+            <div class="panel-header">
+              <h2>Audio, Rekam Suara &amp; Export</h2>
+            </div>
+
+            <div class="audio-cards">
+              <!-- Voiceover Import & Record -->
+              <div class="audio-card">
+                <div class="audio-card-head">
+                  <strong>🎙️ Suara / Voiceover</strong>
+                  <span id="voiceStatus" class="status-pill">Kosong</span>
+                </div>
+                <div class="audio-btn-row">
+                  <label class="btn btn-secondary btn-sm file-btn">
+                    📁 Import MP3/WAV
+                    <input type="file" id="voiceFileInput" accept="audio/*" hidden />
+                  </label>
+                  <button id="btnRecordVoice" class="btn btn-danger btn-sm" type="button">
+                    ⏺ Rekam Suara
+                  </button>
+                  <button id="btnClearVoice" class="btn btn-ghost btn-sm" type="button" disabled>Hapus</button>
+                </div>
+                <div id="recordingBar" class="recording-bar hidden">
+                  <span class="rec-dot"></span>
+                  <span id="recTimer" class="mono">00:00</span>
+                  <canvas id="recMeter" width="140" height="20"></canvas>
+                  <button id="btnStopRecord" class="btn btn-primary btn-xs" type="button">Simpan</button>
+                </div>
+                <div class="slider-row">
+                  <label>Volume: <span id="voiceVolVal">100</span>%</label>
+                  <input type="range" id="voiceVolume" min="0" max="150" value="100" />
+                </div>
+              </div>
+
+              <!-- Backsound Import -->
+              <div class="audio-card">
+                <div class="audio-card-head">
+                  <strong>🎵 Backsound / Musik</strong>
+                  <span id="bgmStatus" class="status-pill">Kosong</span>
+                </div>
+                <div class="audio-btn-row">
+                  <label class="btn btn-secondary btn-sm file-btn">
+                    📁 Import Backsound
+                    <input type="file" id="bgmFileInput" accept="audio/*" hidden />
+                  </label>
+                  <label class="inline-check">
+                    <input type="checkbox" id="bgmLoop" checked /> Loop
+                  </label>
+                  <button id="btnClearBgm" class="btn btn-ghost btn-sm" type="button" disabled>Hapus</button>
+                </div>
+                <div class="slider-row">
+                  <label>Volume: <span id="bgmVolVal">25</span>%</label>
+                  <input type="range" id="bgmVolume" min="0" max="100" value="25" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Export Output Box -->
+            <div class="export-box">
+              <div class="export-row">
+                <div class="form-group">
+                  <label for="exportFps">FPS Video</label>
+                  <select id="exportFps">
+                    <option value="24">24 fps</option>
+                    <option value="30" selected>30 fps</option>
+                  </select>
+                </div>
+                <button id="btnExportZipEditor" class="btn btn-secondary" type="button">
+                  📦 Export .ZIP Gambar
+                </button>
+                <button id="btnExportMp4" class="btn btn-accent btn-lg" type="button">
+                  🎬 Export Video (.MP4)
+                </button>
+              </div>
+              <div id="exportProgressWrap" class="export-progress hidden">
+                <div class="progress-info">
+                  <span id="exportProgressText">Menyiapkan render...</span>
+                  <span id="exportProgressPct" class="mono">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="exportProgressBar" class="progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom Half: Interactive Multi-Track Timeline -->
+        <section class="panel timeline-panel">
+          <div class="timeline-toolbar">
+            <div class="tl-left">
+              <h3>Timeline Editor</h3>
+              <span class="tl-hint">💡 Geser pinggir kanan/kiri klip gambar untuk atur durasi &bull; Geser klip audio kiri/kanan untuk atur posisi</span>
+            </div>
+            <div class="tl-right">
+              <label class="inline-label">Zoom:</label>
+              <input type="range" id="timelineZoom" min="20" max="120" value="55" title="Zoom Timeline (px/detik)" />
+              <div id="selectedClipControls" class="selected-clip-controls hidden">
+                <span>Slide <strong id="selSlideNum">#1</strong>:</span>
+                <input type="number" id="selSlideDuration" min="0.5" max="120" step="0.5" value="3" />
+                <span>detik</span>
+                <button id="btnMoveSlideLeft" class="btn btn-ghost btn-xs" type="button" title="Geser Urutan ke Kiri">&larr;</button>
+                <button id="btnMoveSlideRight" class="btn btn-ghost btn-xs" type="button" title="Geser Urutan ke Kanan">&rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-scroll" id="timelineScroll">
+            <div class="timeline-labels">
+              <div class="tl-label-corner">Waktu</div>
+              <div class="tl-label-row">🖼️ Gambar (JPEG)</div>
+              <div class="tl-label-row">🎙️ Suara / Voice</div>
+              <div class="tl-label-row">🎵 Backsound</div>
+            </div>
+
+            <div class="timeline-tracks-wrap" id="timelineTracksWrap">
+              <canvas id="timelineRuler" class="tl-ruler" height="28"></canvas>
+              <div id="playhead" class="playhead" style="left: 0px;">
+                <div class="playhead-knob"></div>
+                <div class="playhead-line"></div>
+              </div>
+
+              <div id="videoTrack" class="tl-track video-track"></div>
+              <div id="voiceTrack" class="tl-track audio-track"></div>
+              <div id="bgmTrack" class="tl-track audio-track"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/zip-builder.js"></script>
+  <script src="js/text-renderer.js"></script>
+  <script src="js/audio-manager.js"></script>
+  <script src="js/timeline-editor.js"></script>
+  <script src="js/video-exporter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
