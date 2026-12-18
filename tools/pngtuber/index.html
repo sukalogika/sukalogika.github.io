@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PNGTuber Presenter (Lokal)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#14161c;--panel:#1d2029;--line:#2e3340;--tx:#e9ebf2;--mut:#8f96a8;--ac:#5fd6a4;--rec:#ff5d6c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 "Trebuchet MS",Verdana,sans-serif;display:flex;min-height:100vh}
+aside{width:330px;padding:16px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;height:100vh;flex:none}
+main{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:13px;margin:18px 0 8px;color:var(--ac)}
+p.s{color:var(--mut);margin:0 0 8px;font-size:12px}
+canvas{width:100%;max-width:1100px;background:#000;border-radius:8px;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dz{border:2px dashed var(--line);border-radius:8px;padding:6px;text-align:center;cursor:pointer;font-size:12px;color:var(--mut);min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.dz.over{border-color:var(--ac)}.dz img{max-width:100%;max-height:56px;object-fit:contain}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+button,select{background:#2a2f3d;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:7px 11px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--ac)}button.on{background:var(--ac);color:#0c1a14;border-color:var(--ac)}
+button.rec{background:var(--rec);color:#fff;border-color:var(--rec)}
+input[type=range]{width:100%}label{display:block;margin:6px 0 2px;font-size:12px;color:var(--mut)}
+.meter{height:8px;background:#0c0e13;border-radius:4px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;background:var(--ac);width:0}.meter b{position:absolute;top:0;bottom:0;width:2px;background:var(--rec)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+#out a{display:block;color:var(--ac);margin:4px 0}
+#st{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<aside>
+<h1>PNGTuber Presenter</h1>
+<p class="s">Berjalan 100% lokal di browser. Tidak ada data yang diunggah.</p>
+
+<h2>1. Gambar karakter (PNG)</h2>
+<p class="s">Klik atau seret file. Yang kosong otomatis memakai gambar "Diam".</p>
+<div class="grid" id="chars"></div>
+
+<h2>2. Mikrofon</h2>
+<div class="row"><button id="mic">Aktifkan mic</button></div>
+<div class="meter"><i id="lvl"></i><b id="thr"></b></div>
+<label>Sensitivitas bicara (garis merah = batas)</label>
+<input type="range" id="th" min="1" max="60" value="12">
+
+<h2>3. Saat bicara</h2>
+<div class="row" id="mode"></div>
+<label>Seberapa banyak bergerak</label>
+<div class="row" id="amt"></div>
+<label>Ukuran karakter</label><input type="range" id="size" min="15" max="60" value="32">
+<label>Posisi</label>
+<div class="row" id="pos"></div>
+
+<h2>4. Slide</h2>
+<p class="s">Seret gambar slide (PNG/JPG, urut nama file). Dari PowerPoint/PDF: Export sebagai gambar dulu.</p>
+<div class="dz" id="slides">Klik / seret slide di sini</div>
+
+<h2>5. Rekam</h2>
+<p class="s">Rekam menyimpan video (slide + karakter + suara mic) dan audio terpisah.</p>
+<div class="row"><button id="rec">● Mulai rekam</button></div>
+<div id="out"></div>
+</aside>
+
+<main>
+<canvas id="cv" width="1280" height="720"></canvas>
+<div class="bar">
+  <button id="prev">◀ Sebelumnya</button><span id="cnt">Belum ada slide</span><button id="next">Berikutnya ▶</button>
+  <span id="st"></span>
+</div>
+<p class="s">Pintasan: → / Spasi = slide berikutnya, ← = sebelumnya.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+
+/* ---------- karakter ---------- */
+const KEYS=[['quiet','Diam'],['quietBlink','Diam, berkedip'],['talk','Bicara'],['talkBlink','Bicara, berkedip']];
+const imgs={};
+function loadFile(f){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)})}
+function wireDZ(el,multi,cb){
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=multi;inp.hidden=true;document.body.append(inp);
+  el.onclick=()=>inp.click();inp.onchange=()=>{if(inp.files.length)cb([...inp.files]);inp.value=''};
+  el.ondragover=e=>{e.preventDefault();el.classList.add('over')};el.ondragleave=()=>el.classList.remove('over');
+  el.ondrop=e=>{e.preventDefault();el.classList.remove('over');const fs=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));if(fs.length)cb(fs)};
+}
+KEYS.forEach(([k,label])=>{
+  const d=document.createElement('div');d.className='dz';d.innerHTML=`<span>${label}</span>`;$('chars').append(d);
+  wireDZ(d,false,async([f])=>{imgs[k]=await loadFile(f);d.innerHTML=`<img src="${imgs[k].src}"><span>${label}</span>`});
+});
+function pick(talking,blink){
+  const a=talking?(blink?imgs.talkBlink:null)||imgs.talk:(blink?imgs.quietBlink:null)||imgs.quiet;
+  return a||(talking?imgs.quiet:null)||imgs.quiet||null;
+}
+function drawDefault(x,y,w,h,talking,blink){ // karakter bawaan kalau belum ada PNG
+  ctx.save();ctx.translate(x,y);ctx.fillStyle='#5fd6a4';ctx.beginPath();ctx.ellipse(w/2,h/2,w*.45,h*.48,0,0,7);ctx.fill();
+  ctx.fillStyle='#10231b';const ey=h*.4,ex=w*.3;
+  if(blink){ctx.fillRect(ex-w*.05,ey,w*.1,4);ctx.fillRect(w-ex-w*.05,ey,w*.1,4)}
+  else{ctx.beginPath();ctx.arc(ex,ey,w*.05,0,7);ctx.arc(w-ex,ey,w*.05,0,7);ctx.fill()}
+  ctx.beginPath();if(talking)ctx.ellipse(w/2,h*.65,w*.1,h*.08,0,0,7);else ctx.rect(w*.4,h*.65,w*.2,4);ctx.fill();ctx.restore();
+}
+
+/* ---------- pengaturan ---------- */
+const cfg={mode:'bob',amt:1,pos:'right'};
+function buttons(el,items,key,def){
+  items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;if(v==def)b.classList.add('on');
+    b.onclick=()=>{cfg[key]=v;[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};el.append(b)});
+}
+buttons($('mode'),[['still','Still'],['bob','Bob'],['hop','Hop'],['bounce','Bounce'],['wiggle','Wiggle']],'mode','bob');
+buttons($('amt'),[[.5,'Kecil'],[1,'Sedang'],[1.8,'Besar']],'amt',1);
+buttons($('pos'),[['left','Kiri'],['center','Tengah'],['right','Kanan']],'pos','right');
+
+/* ---------- mic & deteksi bicara ---------- */
+let stream,analyser,buf,level=0,talking=false,lastLoud=0,hopT=-9,env=0;
+$('mic').onclick=async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    const ac=new AudioContext();analyser=ac.createAnalyser();analyser.fftSize=1024;ac.createMediaStreamSource(stream).connect(analyser);
+    buf=new Float32Array(analyser.fftSize);$('mic').textContent='Mic aktif ✓';$('mic').classList.add('on');
+  }catch(e){alert('Mic tidak bisa diakses: '+e.message+'\nPastikan buka lewat http://localhost dan izinkan mikrofon.')}
+};
+const updThr=()=>$('thr').style.left=$('th').value/60*100+'%';$('th').oninput=updThr;updThr();
+
+/* ---------- slide ---------- */
+let slides=[],cur=0;
+wireDZ($('slides'),true,async fs=>{
+  fs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  slides=await Promise.all(fs.map(loadFile));cur=0;$('slides').textContent=slides.length+' slide dimuat (klik untuk ganti)';updCnt();
+});
+function go(d){if(!slides.length)return;cur=Math.max(0,Math.min(slides.length-1,cur+d));updCnt()}
+function updCnt(){$('cnt').textContent=slides.length?`Slide ${cur+1} / ${slides.length}`:'Belum ada slide'}
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+/* ---------- render ---------- */
+let blinkUntil=0,nextBlink=performance.now()+2500;
+function frame(now){
+  const t=now/1000;
+  // level suara
+  if(analyser){analyser.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length)*100*3;level=level*.6+rms*.4}
+  $('lvl').style.width=Math.min(100,level/60*100)+'%';
+  const was=talking;
+  if(level>$('th').value){lastLoud=now;talking=true}else if(now-lastLoud>180)talking=false;
+  if(talking&&!was)hopT=t;
+  env+=((talking?1:0)-env)*.25;
+  // kedip
+  if(now>nextBlink){blinkUntil=now+140;nextBlink=now+2000+Math.random()*3500}
+  const blink=now<blinkUntil;
+  // latar + slide
+  ctx.fillStyle='#0b0c10';ctx.fillRect(0,0,W,H);
+  const sl=slides[cur];
+  if(sl){const r=Math.min(W/sl.width,H/sl.height),w=sl.width*r,h=sl.height*r;ctx.drawImage(sl,(W-w)/2,(H-h)/2,w,h)}
+  else{ctx.fillStyle='#4a5063';ctx.font='28px sans-serif';ctx.textAlign='center';ctx.fillText('Seret gambar slide ke panel kiri',W/2,H/2);ctx.textAlign='start'}
+  // karakter
+  const im=pick(talking,blink),ch=H*$('size').value/100;
+  const ar=im?im.width/im.height:1,cw=ch*ar;
+  const A=ch*.04*cfg.amt;let dy=0,rot=0,sy=1;
+  if(cfg.mode==='bob')dy=Math.sin(t*10)*A*env;
+  else if(cfg.mode==='hop'){const p=(t-hopT)/.35;if(p>=0&&p<1)dy=-Math.sin(p*Math.PI)*A*4}
+  else if(cfg.mode==='bounce'){const b=Math.abs(Math.sin(t*9));dy=-b*A*3*env;sy=1-(1-b)*.05*cfg.amt*env}
+  else if(cfg.mode==='wiggle')rot=Math.sin(t*14)*.07*cfg.amt*env;
+  const m=20;let x=cfg.pos==='left'?m:cfg.pos==='center'?(W-cw)/2:W-cw-m;const y=H-ch-m+dy;
+  ctx.save();ctx.translate(x+cw/2,H-m);ctx.rotate(rot);ctx.scale(1,sy);ctx.translate(-cw/2,-ch+dy);
+  if(im)ctx.drawImage(im,0,0,cw,ch);else{ctx.translate(0,0);drawDefault(0,0,ch,ch,talking,blink)}
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- rekam ---------- */
+let vrec,arec,vch=[],ach=[],t0=0,tm;
+$('rec').onclick=()=>{vrec&&vrec.state==='recording'?stop():start()};
+function start(){
+  if(!stream){alert('Aktifkan mic dulu.');return}
+  const cs=cv.captureStream(30);const at=stream.getAudioTracks()[0];
+  const mimes=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  const vm=mimes.find(m=>MediaRecorder.isTypeSupported(m))||'';
+  vch=[];ach=[];
+  vrec=new MediaRecorder(new MediaStream([...cs.getVideoTracks(),at]),{mimeType:vm,videoBitsPerSecond:6e6});
+  arec=new MediaRecorder(new MediaStream([at.clone()]));
+  vrec.ondataavailable=e=>e.data.size&&vch.push(e.data);arec.ondataavailable=e=>e.data.size&&ach.push(e.data);
+  vrec.onstop=()=>save(new Blob(vch,{type:vrec.mimeType}),'video');arec.onstop=()=>save(new Blob(ach,{type:arec.mimeType}),'audio');
+  vrec.start(1000);arec.start(1000);t0=Date.now();
+  $('rec').textContent='■ Stop & simpan';$('rec').classList.add('rec');
+  tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('st').textContent='● REC '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+}
+function stop(){vrec.stop();arec.stop();clearInterval(tm);$('st').textContent='';$('rec').textContent='● Mulai rekam';$('rec').classList.remove('rec')}
+function save(blob,kind){
+  const ext=blob.type.includes('mp4')?(kind==='video'?'mp4':'m4a'):(kind==='video'?'webm':blob.type.includes('ogg')?'ogg':'webm');
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`pngtuber-${kind}-${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.${ext}`;
+  a.textContent=`⬇ Unduh ${kind} (${(blob.size/1048576).toFixed(1)} MB, .${ext})`;$('out').append(a);a.click();
+}
+</script>
+</body>
+</html>
