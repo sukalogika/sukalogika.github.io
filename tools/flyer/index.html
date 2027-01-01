@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator Flyer Ibadah</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;background:#181530;color:#f5f1ff}
+main{display:grid;grid-template-columns:360px 1fr;gap:24px;padding:20px;max-width:1300px;margin:auto}
+label{display:block;margin-bottom:12px;font-size:14px;font-weight:600}
+input,textarea,select{display:block;width:100%;margin-top:4px;padding:9px;font:inherit;font-weight:400;border-radius:6px;border:1px solid #514b7d;background:#242046;color:inherit;color-scheme:dark}
+input[type=checkbox]{display:inline;width:auto;margin-right:6px}
+button{width:100%;padding:14px;font:800 16px Figtree,sans-serif;border:0;border-radius:6px;background:#ffc94a;color:#181530;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+h1{font-size:22px;margin:0 0 16px}
+#hint{font-size:13px;min-height:18px;color:#ffc94a}
+.view{position:sticky;top:20px;align-self:start;text-align:center}
+canvas{max-width:100%;max-height:calc(100vh - 40px);box-shadow:0 12px 40px #0008}
+@media(max-width:800px){main{grid-template-columns:1fr}.view{position:static}}
+</style>
+</head>
+<body>
+<main>
+<div>
+<h1>Generator flyer ibadah</h1>
+<label>Ukuran
+<select id="size">
+<option value="1080x1350">Instagram 4:5 (1080×1350)</option>
+<option value="1080x1080">Instagram 1:1 (1080×1080)</option>
+<option value="1920x1080">FHD (1920×1080)</option>
+</select></label>
+<label>Judul<input id="judul" value="Ibadah Minggu"></label>
+<label>Ukuran judul<input id="ukJudul" type="range" min="40" max="130" value="75"></label>
+<label>Tanggal dan jam<input id="waktu" type="datetime-local"></label>
+<label>Gereja<input id="gereja" value="GBI Rising Generation Community Church"></label>
+<label>Alamat<textarea id="alamat" rows="5">📍Gedung Cardea Puri
+Jl. Kembangan Raya No.79-81, RT.2/RW.2, Kembangan Sel., Kec. Kembangan, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11610</textarea></label>
+<label>Nama pembicara (wajib)<input id="nama" placeholder="contoh: Ps. Nama Pembicara"></label>
+<label>Foto pembicara (wajib, PNG transparan)<input id="foto" type="file" accept="image/png,image/webp,image/jpeg"></label>
+<label>Ukuran foto<input id="zoom" type="range" min="60" max="150" value="100"></label>
+<label>Geser foto kiri/kanan<input id="geser" type="range" min="-400" max="400" value="0"></label>
+<label>Logo gereja 1 (wajib)<input id="logo1" type="file" accept="image/*"></label>
+<label>Ukuran logo 1<input id="uk1" type="range" min="40" max="190" value="100"></label>
+<label>Logo gereja 2 (wajib)<input id="logo2" type="file" accept="image/*"></label>
+<label>Ukuran logo 2<input id="uk2" type="range" min="40" max="190" value="100"></label>
+<label><input id="alas" type="checkbox">Alas putih di belakang logo (untuk logo gelap)</label>
+<label>Warna latar<input id="warna" type="color" value="#3b237a"></label>
+<button id="unduh" disabled>Unduh JPG</button>
+<p id="hint" role="status"></p>
+</div>
+<div class="view"><canvas id="c" aria-label="Pratinjau flyer"></canvas></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const c = $('c'), x = c.getContext('2d');
+const img = {};
+const DISPLAY = '"Big Shoulders Display", Impact, sans-serif';
+const BODY = 'Figtree, system-ui, sans-serif';
+
+// Minggu terdekat jam 10.00 (hari ini jika Minggu dan belum lewat jam 10)
+(function () {
+  const d = new Date();
+  let add = (7 - d.getDay()) % 7;
+  if (add === 0 && d.getHours() >= 10) add = 7;
+  d.setDate(d.getDate() + add);
+  const p = n => String(n).padStart(2, '0');
+  $('waktu').value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T10:00`;
+})();
+
+function wrap(text, maxW) {
+  const out = [];
+  for (const para of text.split('\n')) {
+    let line = '';
+    for (const word of para.split(/\s+/).filter(Boolean)) {
+      const t = line ? line + ' ' + word : word;
+      if (line && x.measureText(t).width > maxW) { out.push(line); line = word; }
+      else line = t;
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+
+// Kecilkan huruf sampai teks muat
+function fit(text, maxW, maxLines, size, weight, family, lh = 1.3) {
+  let lines;
+  do {
+    x.font = `${weight} ${size}px ${family}`;
+    lines = wrap(text, maxW);
+    if (lines.length <= maxLines && lines.every(l => x.measureText(l).width <= maxW)) break;
+    size -= 2;
+  } while (size > 12);
+  return { lines, font: x.font, lh: size * lh, h: lines.length * size * lh };
+}
+
+function put(t, px, y, color) {
+  x.font = t.font; x.fillStyle = color; x.textBaseline = 'top';
+  t.lines.forEach((l, i) => x.fillText(l, px, y + i * t.lh));
+  return y + t.h;
+}
+
+// Foto menempel di bawah area, dengan tepi bawah memudar
+function speaker(cx, top, bottom, maxW) {
+  const im = img.foto;
+  if (!im) return;
+  const h0 = bottom - top;
+  const s = Math.min(h0 / im.height, maxW / im.width) * $('zoom').value / 100;
+  const w = Math.round(im.width * s), h = Math.round(im.height * s);
+  const o = document.createElement('canvas');
+  o.width = w; o.height = h;
+  const q = o.getContext('2d');
+  q.drawImage(im, 0, 0, w, h);
+  const g = q.createLinearGradient(0, h * .8, 0, h);
+  g.addColorStop(0, '#0000'); g.addColorStop(1, '#000');
+  q.globalCompositeOperation = 'destination-out';
+  q.fillStyle = g; q.fillRect(0, 0, w, h);
+  x.drawImage(o, cx - w / 2 + +$('geser').value, bottom - h);
+}
+
+const logoRow = () => 110 * Math.max($('uk1').value, $('uk2').value) / 100;
+
+function logos(W) {
+  const gap = 40, y = 44, row = logoRow();
+  [img.logo1, img.logo2].forEach((im, i) => {
+    const k = $('uk' + (i + 1)).value / 100, bw = 260 * k, bh = 110 * k;
+    const y0 = y + (row - bh) / 2;
+    const bx = W / 2 + (i ? gap / 2 : -gap / 2 - bw);
+    if (!im) {
+      x.strokeStyle = '#fff6'; x.setLineDash([8, 8]); x.strokeRect(bx, y0, bw, bh); x.setLineDash([]);
+      x.fillStyle = '#fff9'; x.font = `600 24px ${BODY}`; x.textBaseline = 'middle';
+      x.textAlign = 'center'; x.fillText('Logo ' + (i + 1), bx + bw / 2, y0 + bh / 2);
+      return;
+    }
+    const pad = $('alas').checked ? 12 : 0;
+    const s = Math.min((bw - pad * 2) / im.width, (bh - pad * 2) / im.height);
+    const w = im.width * s, h = im.height * s;
+    const px = i ? bx : bx + bw - w - pad * 2;
+    if (pad) { x.fillStyle = '#fff'; x.fillRect(px, y0 + (bh - h) / 2 - pad, w + pad * 2, h + pad * 2); }
+    x.drawImage(im, px + pad, y0 + (bh - h) / 2, w, h);
+  });
+}
+
+function draw() {
+  const [W, H] = $('size').value.split('x').map(Number);
+  c.width = W; c.height = H;
+  const wide = W > H;
+
+  x.fillStyle = $('warna').value; x.fillRect(0, 0, W, H);
+  let g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0004'); g.addColorStop(1, '#000c');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // cahaya panggung di belakang pembicara
+  const gx = wide ? W * .76 : W / 2, gy = H * .52;
+  g = x.createRadialGradient(gx, gy, 0, gx, gy, 650);
+  g.addColorStop(0, '#ffc94a88'); g.addColorStop(1, '#ffc94a00');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+  const d = new Date($('waktu').value);
+  const waktu = isNaN(d) ? '' :
+    d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) +
+    `\nPukul ${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')} WIB`;
+
+  const maxW = wide ? 1040 : 960;
+  const judul = fit($('judul').value.toUpperCase(), maxW, 2, (wide ? 160 : 170) * $('ukJudul').value / 100, 900, DISPLAY, 1);
+  const tgl = fit(waktu, maxW, 2, 40, 800, BODY);
+  const ger = fit($('gereja').value, maxW, 2, 34, 600, BODY);
+  const alm = fit($('alamat').value, maxW, 5, wide ? 28 : 24, 400, BODY, 1.4);
+  const nama = fit($('nama').value || 'Nama pembicara', wide ? maxW : 860, 1, 46, 800, BODY);
+  const infoH = tgl.h + ger.h + alm.h + 32;
+
+  if (wide) {
+    speaker(1500, logoRow() + 80, H, 840);
+    logos(W);
+    x.textAlign = 'left';
+    let y = put(judul, 80, logoRow() + 110, '#fff') + 36;
+    y = put(nama, 80, y, '#ffc94a') + 44;
+    y = put(tgl, 80, y, '#fff') + 20;
+    y = put(ger, 80, y, '#fff') + 12;
+    put(alm, 80, y, '#ddd8f0');
+  } else {
+    const titleY = logoRow() + 80;
+    const infoY = H - 48 - infoH;
+    const nameY = infoY - nama.h - 44;
+    speaker(W / 2, titleY + judul.h - 20, nameY + 20, 900);
+    logos(W);
+    x.textAlign = 'center';
+    put(judul, W / 2, titleY, '#fff');
+    x.font = nama.font;
+    const bw = x.measureText(nama.lines[0] || '').width + 60;
+    x.fillStyle = '#ffc94a'; x.fillRect((W - bw) / 2, nameY - 12, bw, nama.h + 18);
+    put(nama, W / 2, nameY, '#181530');
+    let y = put(tgl, W / 2, infoY, '#fff') + 20;
+    y = put(ger, W / 2, y, '#ffc94a') + 12;
+    put(alm, W / 2, y, '#ddd8f0');
+  }
+
+  const kurang = [
+    !$('nama').value.trim() && 'nama pembicara',
+    !img.foto && 'foto pembicara',
+    !img.logo1 && 'logo 1',
+    !img.logo2 && 'logo 2'
+  ].filter(Boolean);
+  $('unduh').disabled = kurang.length > 0;
+  $('hint').textContent = kurang.length ? 'Lengkapi dulu: ' + kurang.join(', ') : '';
+}
+
+for (const id of ['foto', 'logo1', 'logo2']) {
+  $(id).addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) { delete img[id]; return draw(); }
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { img[id] = im; URL.revokeObjectURL(url); draw(); };
+    im.onerror = () => {
+      delete img[id]; draw();
+      $('hint').textContent = 'File tidak bisa dibaca. Pilih gambar PNG atau JPG.';
+    };
+    im.src = url;
+  });
+}
+
+document.querySelectorAll('input:not([type=file]),textarea,select')
+  .forEach(el => el.addEventListener('input', draw));
+
+$('unduh').onclick = () => c.toBlob(blob => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `flyer-${$('waktu').value.slice(0, 10)}-${$('size').value}.jpg`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}, 'image/jpeg', 0.95);
+
+draw();
+Promise.all([
+  document.fonts.load('900 100px "Big Shoulders Display"'),
+  ...[400, 600, 800].map(w => document.fonts.load(`${w} 30px Figtree`))
+]).then(draw, draw);
+</script>
+</body>
+</html>
