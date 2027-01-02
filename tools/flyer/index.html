@@ -59,14 +59,14 @@ const img = {};
 const DISPLAY = '"Big Shoulders Display", Impact, sans-serif';
 const BODY = 'Figtree, system-ui, sans-serif';
 
-// Minggu terdekat jam 10.00 (hari ini jika Minggu dan belum lewat jam 10)
+// Minggu terdekat jam 10.30 (hari ini jika Minggu dan belum lewat jam 10.30)
 (function () {
   const d = new Date();
   let add = (7 - d.getDay()) % 7;
-  if (add === 0 && d.getHours() >= 10) add = 7;
+  if (add === 0 && d.getHours() * 60 + d.getMinutes() >= 630) add = 7;
   d.setDate(d.getDate() + add);
   const p = n => String(n).padStart(2, '0');
-  $('waktu').value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T10:00`;
+  $('waktu').value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T10:30`;
 })();
 
 function wrap(text, maxW) {
